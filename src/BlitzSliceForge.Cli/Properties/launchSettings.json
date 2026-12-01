@@ -1,0 +1,7 @@
+{
+  "profiles": {
+    "BlitzSliceForge.Cli": {
+      "commandName": "Project"
+    }
+  }
+}
