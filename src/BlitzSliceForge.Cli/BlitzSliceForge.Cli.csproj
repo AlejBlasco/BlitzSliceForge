@@ -8,16 +8,21 @@
 
     <!--Tool properties-->
     <PackAsTool>true</PackAsTool>
-    <ToolCommandName>bsf</ToolCommandName>           
+    <ToolCommandName>bsf</ToolCommandName>
     <Version>0.1.0</Version>
-    <Authors>A. Blasco</Authors>
+    <Authors>Alex Blasco</Authors>
     <Description>Fast .NET scaffolder for Blazor + CQRS + Vertical Slice Architecture solutions</Description>
     <PackageId>BlitzSliceForge.Cli</PackageId>
     <NoDefaultExcludes>true</NoDefaultExcludes>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/AlejBlasco/BlitzSliceForge</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/AlejBlasco/BlitzSliceForge</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>dotnet-tool;scaffolding;blazor;cqrs;vertical-slice;clean-architecture</PackageTags>
 
-    <!-- Importante: fuerza que se empaquete como tool ejecutable -->
+    <!-- Important: force packaging as an executable tool -->
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
-    <!-- opcional, evita pack automático -->
+    <!-- Optional: avoids automatic packing -->
     <IncludeBuildOutput>true</IncludeBuildOutput>
     <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
   </PropertyGroup>

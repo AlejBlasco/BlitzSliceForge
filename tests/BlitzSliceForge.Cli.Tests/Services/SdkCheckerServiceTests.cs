@@ -128,4 +128,56 @@ public class SdkCheckerServiceTests
         // Assert
         mock.Verify(m => m.TryRunAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Once);
     }
+
+    /// <summary>
+    /// Blank or whitespace-only lines in <c>--list-sdks</c> output must be ignored
+    /// instead of throwing <see cref="IndexOutOfRangeException"/>.
+    /// </summary>
+    [Fact]
+    public async Task ValidateFrameworkAsync_BlankAndWhitespaceLines_AreIgnored()
+    {
+        // Arrange
+        var mock = BuildMockCli("", "   ", "\t", "9.0.100 [C:\\Program Files\\dotnet\\sdk]");
+        var sut = new SdkCheckerService(mock.Object);
+
+        // Act
+        var act = async () => await sut.ValidateFrameworkAsync("net9.0", CancellationToken.None);
+
+        // Assert
+        (await act.Should().NotThrowAsync()).Subject.Should().BeTrue();
+    }
+
+    /// <summary>
+    /// Unrecognised lines (e.g. warnings printed by the dotnet host) must not be treated as SDKs.
+    /// </summary>
+    [Fact]
+    public async Task ValidateFrameworkAsync_OnlyUnrecognisedLines_ReturnsFalse()
+    {
+        // Arrange
+        var mock = BuildMockCli("", "Welcome to .NET!", "7.0.400 [C:\\Program Files\\dotnet\\sdk]");
+        var sut = new SdkCheckerService(mock.Object);
+
+        // Act
+        var result = await sut.ValidateFrameworkAsync("net8.0", CancellationToken.None);
+
+        // Assert
+        result.Should().BeFalse();
+    }
+
+    /// <summary>
+    /// Should return <c>true</c> when a net10 SDK is installed and net10.0 is requested.
+    /// </summary>
+    [Fact]
+    public async Task ValidateFrameworkAsync_Net10SdkPresent_ReturnsTrue()
+    {
+        // Arrange
+        var mock = BuildMockCli("10.0.100 [C:\\Program Files\\dotnet\\sdk]");
+        var sut = new SdkCheckerService(mock.Object);
+
+        // Act
+        var result = await sut.ValidateFrameworkAsync("net10.0", CancellationToken.None);
+
+        // Assert
+        result.Should().BeTrue();
+    }
 }

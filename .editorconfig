@@ -1,4 +1,4 @@
-# .editorconfig (en la raíz del repo)
+# .editorconfig (repository root)
 root = true
 
 [*]

@@ -4,7 +4,7 @@
 [![Dependencies audited](https://img.shields.io/badge/Dependencies-Audited-success?style=flat-square&logo=dependabot&logoColor=white)](https://github.com/AlejBlasco/BlitzSliceForge/security/dependabot)
 [![Security: Dependabot](https://img.shields.io/badge/Security-Dependabot%20enabled-025E8C?style=flat-square&logo=dependabot&logoColor=white)](https://github.com/AlejBlasco/BlitzSliceForge/security/dependabot)
 [![Vulnerabilities checked](https://img.shields.io/badge/Vulnerabilities-Checked%20with%20dotnet-success?style=flat-square)](https://github.com/AlejBlasco/BlitzSliceForge/actions/workflows/nuget-security-scan.yml)
-[![.NET Analyzers](https://img.shields.io/badge/.NET%20Analyzers-enabled-success?style=flat-square&logo=.net)](https://github.com/AlejBlasco/BlitzSliceForge/actions/workflows/ci.yml)
+[![.NET Analyzers](https://img.shields.io/badge/.NET%20Analyzers-enabled-success?style=flat-square&logo=.net)](https://github.com/AlejBlasco/BlitzSliceForge/actions/workflows/build-and-test.yml)
 
 </div>
 
@@ -12,10 +12,10 @@
 
 > **Fast .NET scaffolder for Blazor + CQRS + Vertical Slice Architecture solutions**
 
-BlitzSliceForge (`bsf`) is a CLI tool that scaffolds a fully structured .NET 9 solution following **Clean Architecture** and **Vertical Slice** principles in seconds. Stop wasting time creating projects, linking references, and setting up folder structures manually — let `bsf` do the heavy lifting.
+BlitzSliceForge (`bsf`) is a CLI tool that scaffolds a fully structured .NET solution (`net8` by default, `net9` optional) following **Clean Architecture** and **Vertical Slice** principles in seconds. Stop wasting time creating projects, linking references, and setting up folder structures manually — let `bsf` do the heavy lifting.
 
 <p align="center">  
-  <img src="https://img.shields.io/badge/.NET-9.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET 9" />
+  <img src="https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET 10" />
   <img src="https://img.shields.io/badge/Blazor-Interactive-6C3FC5?style=for-the-badge&logo=blazor&logoColor=white" alt="Blazor" />
   <img src="https://img.shields.io/badge/Architecture-Vertical%20Slice-0078D4?style=for-the-badge" alt="Vertical Slice" />
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License" />
@@ -32,7 +32,7 @@ BlitzSliceForge (`bsf`) is a CLI tool that scaffolds a fully structured .NET 9 s
 - 🧪 **Test projects included** — test projects created and linked for every layer
 - 📁 **Opinionated folder layout** — `src/`, `tests/`, `docs/adr/`, `docker/`, `.github/workflows/`
 - 📄 **Common files** — `.gitignore`, `global.json`, `Directory.Build.props`, and `README.md` auto-generated
-- ⚙️ **Framework selection** — choose target .NET version (e.g., net8.0, net9.0) with a simple parameter
+- ⚙️ **Framework selection** — choose the target .NET version (`net8` by default, or `net9`) with a simple parameter
 - 🔍 **SDK validation** — verifies the required .NET SDK is installed before scaffolding
 - 📦 **Distributed as a .NET tool** — install globally and use anywhere
 
@@ -42,7 +42,8 @@ BlitzSliceForge (`bsf`) is a CLI tool that scaffolds a fully structured .NET 9 s
 
 ### Prerequisites
 
-- [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) or later
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) to install and run the tool
+- The SDK of the framework you want to generate: [.NET 8](https://dotnet.microsoft.com/download/dotnet/8.0) or [.NET 9](https://dotnet.microsoft.com/download/dotnet/9.0)
 
 ### Install globally
 ```bash
@@ -53,24 +54,24 @@ dotnet tool install --global BlitzSliceForge.Cli
 ```bash
 bsf --help
 
-Descripción:
+Description:
   bsf - Blitz Slice Forge
 
-Uso:
-  BlitzSliceForge.Cli [opciones]
+Usage:
+  BlitzSliceForge.Cli [options]
 
-Opciones:
-  -n, --name <n> (REQUERIDO)    Name of the solution
+Options:
+  -n, --name <n> (REQUIRED)    Name of the solution
   -f, --framework <net8|net9>  Target .NET framework version (e.g. net8)
-  -o, --output <o>            Output path (default: solution name)
-  -?, -h, --help                   Mostrar ayuda e información de uso
-  --version                        Mostrar información de la versión
+  -o, --output <o>             Output path (default: solution name)
+  -?, -h, --help               Show help and usage information
+  --version                    Show version information
 ```
 
 ### Uninstall
 
 ```bash
-dotnet tool uninstall BlitzSliceForge.Cli --tool-path .tools 
+dotnet tool uninstall --global BlitzSliceForge.Cli
 ```
 
 ---
@@ -162,7 +163,7 @@ graph TD
 timeline
     title BlitzSliceForge Roadmap
     section MVP ✅
-        v0.0.1 : Solution scaffolding
+        v0.1.0 : Solution scaffolding
                : Clean Architecture layers
                : Blazor Web project (Auto)
                : Test projects per layer
@@ -221,10 +222,10 @@ dotnet build
 dotnet run --project src/BlitzSliceForge.Cli -- --name TestSolution
 
 # Pack as a .NET tool
-dotnet pack src/BlitzSliceForge.Cli -c Release
+dotnet pack src/BlitzSliceForge.Cli -c Release -o ./nupkg
 
 # Install locally from the generated .nupkg
-dotnet tool install --global --add-source ./src/BlitzSliceForge.Cli/nupkg BlitzSliceForge.Cli
+dotnet tool install --global --add-source ./nupkg BlitzSliceForge.Cli
 ```
 
 ---
@@ -273,11 +274,3 @@ Contributions are welcome! Feel free to open an issue or submit a pull request.
 3. Commit your changes (`git commit -m 'Add amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
-
----
-
-## Architectural Decisions
-
-All important decisions are documented in [docs/adr/](docs/adr/)
-
-- [ADR 001: Support for Multiple .NET Framework Versions](docs/adr/001-support-multiple-dotnet-frameworks.md)

@@ -57,7 +57,7 @@ public class SdkCheckerService
             foreach (var line in dotnetResponse.GetOutputLines())
             {
                 var parts = line.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
-                if (parts.Length >= 1 && parts[0].StartsWith("8.") || parts[0].StartsWith("9."))
+                if (parts.Length >= 1 && (parts[0].StartsWith("8.") || parts[0].StartsWith("9.") || parts[0].StartsWith("10.")))
                 {
                     sdks.Add(parts[0]);
                 }
