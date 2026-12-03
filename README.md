@@ -25,8 +25,8 @@ BlitzSliceForge (`bsf`) is a CLI tool that scaffolds a fully structured .NET sol
 
 - 🚀 **One-command scaffolding** — generates an entire solution structure instantly
 - 🏗️ **Clean Architecture** — Domain, Application, Infrastructure, and Web layers out of the box
-- 🌐 **Blazor Interactive** — pre-configured Blazor project with `Auto` interactivity mode
-- 🧪 **Test projects included** — test projects created and linked for every layer
+- 🌐 **Blazor Interactive** — Blazor Web App with Interactive Server rendering
+- 🧪 **Test project placeholders** — a class library under `tests/` for each core layer, added to the solution
 - 📁 **Opinionated folder layout** — `src/`, `tests/`, `docs/adr/`, `docker/`, `.github/workflows/`
 - 📄 **Common files** — `.gitignore`, `global.json`, `Directory.Build.props`, and `README.md` auto-generated
 - ⚙️ **Framework selection** — choose the target .NET version (`net8` by default, or `net9`) with a simple parameter
@@ -119,11 +119,11 @@ MyAwesomeApp/
 │   ├── MyAwesomeApp.Domain/             # Entities, Value Objects, Interfaces
 │   ├── MyAwesomeApp.Application/        # Use Cases, CQRS Handlers, DTOs
 │   ├── MyAwesomeApp.Infrastructure/     # EF Core, External Services, Repos
-│   └── MyAwesomeApp.Web/               # Blazor Server/WASM (Auto mode)
+│   └── MyAwesomeApp.Web/               # Blazor Web App (Interactive Server)
 ├── tests/
-│   ├── MyAwesomeApp.Domain/             # Domain unit tests
-│   ├── MyAwesomeApp.Application/        # Application unit tests
-│   └── MyAwesomeApp.Infrastructure/     # Infrastructure unit tests
+│   ├── MyAwesomeApp.Domain/             # Placeholder for Domain tests
+│   ├── MyAwesomeApp.Application/        # Placeholder for Application tests
+│   └── MyAwesomeApp.Infrastructure/     # Placeholder for Infrastructure tests
 ├── .gitignore
 ├── Directory.Build.props
 ├── global.json
@@ -162,8 +162,8 @@ timeline
     section MVP ✅
         v0.1.0 : Solution scaffolding
                : Clean Architecture layers
-               : Blazor Web project (Auto)
-               : Test projects per layer
+               : Blazor Web project (Interactive Server)
+               : Test project placeholders
                : Project reference linking
                : Common file templates
                : SDK version validation
@@ -183,8 +183,8 @@ timeline
 |---|---|
 | Solution generation | ✅ Done |
 | Clean Architecture project layout | ✅ Done |
-| Blazor Web project (Auto interactivity) | ✅ Done |
-| Test projects for each layer | ✅ Done |
+| Blazor Web project (Interactive Server) | ✅ Done |
+| Test project placeholders | ✅ Done |
 | Automatic project reference linking | ✅ Done |
 | Common templates (`.gitignore`, `global.json`, etc.) | ✅ Done |
 | .NET SDK validation | ✅ Done |
