@@ -14,7 +14,7 @@ The solution follows a layered architecture and contains the following projects:
 
 Make sure you have the following prerequisites installed before working with this solution:
 
-- [.NET SDK 9.0](https://dotnet.microsoft.com/download/dotnet/9.0)
+- [.NET SDK {{ SdkVersion }}](https://dotnet.microsoft.com/download/dotnet/{{ SdkVersion }})
 - A code editor like [Visual Studio Code](https://code.visualstudio.com/) or [Visual Studio 2022](https://visualstudio.microsoft.com/).
 
 ## Getting Started

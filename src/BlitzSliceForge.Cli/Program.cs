@@ -37,7 +37,9 @@ static class Program
         {
             string? name = parseResult.GetValue(nameOption);
             AvailableFrameworksEnum framework = parseResult.GetValue(frameworkOption);
-            string? output = parseResult.GetValue(outputOption)?.FullName ?? name;
+            // Always absolute: dotnet commands run from inside this folder, so a relative path would be resolved twice
+            string? output = parseResult.GetValue(outputOption)?.FullName
+                ?? (string.IsNullOrWhiteSpace(name) ? null : Path.GetFullPath(name));
 
             if (!string.IsNullOrWhiteSpace(name) && !string.IsNullOrWhiteSpace(output))
             {

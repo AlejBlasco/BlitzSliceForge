@@ -40,8 +40,12 @@ public class SolutionGenerator
         if (!Directory.Exists(options.OutputDirectory!))
             Directory.CreateDirectory(options.OutputDirectory!);
 
+        // global.json must exist before the first dotnet command, so that every one of them
+        // (including "new sln") runs on the SDK that matches the selected framework
+        await GenerateGlobalJson(options, ct);
+
         // Generate the solution file
-        await cliService.RunAsync($"dotnet new sln -n {options.SolutionName}", options.OutputDirectory!);
+        await cliService.RunAsync($"new sln -n {options.SolutionName}", options.OutputDirectory!);
 
         // Generate principal folders
         GeneratePrincipalFolders(options.OutputDirectory!);
@@ -66,12 +70,23 @@ public class SolutionGenerator
         }
     }
 
+    private async Task GenerateGlobalJson(GenerationOptions options, CancellationToken ct = default)
+    {
+        // "net8.0" → "8.0.100"
+        var sdkVersion = $"{options.Framework.Replace("net", "")}.100";
+
+        await templateRenderer.RenderAndSaveAsync(Path.Combine(AppContext.BaseDirectory, "Templates", "Common", "global.json"),
+            Path.Combine(options.OutputDirectory!, "global.json"),
+            new Dictionary<string, object>
+            {
+                { "SdkVersion", sdkVersion }
+            },
+            ct);
+    }
+
     private async Task GenerateCommonTemplates(GenerationOptions options, CancellationToken ct = default)
     {
         var commonTemplatesPath = Path.Combine(AppContext.BaseDirectory, "Templates", "Common");
-
-        await templateRenderer.RenderAndSaveAsync(Path.Combine(commonTemplatesPath, "global.json"),
-            Path.Combine(options.OutputDirectory!, "global.json"), null, ct);
 
         await templateRenderer.RenderAndSaveAsync(Path.Combine(commonTemplatesPath, "Directory.Build.props"),
             Path.Combine(options.OutputDirectory!, "Directory.Build.props"), null, ct);
@@ -83,7 +98,8 @@ public class SolutionGenerator
             Path.Combine(options.OutputDirectory!, "README.md"),
             new Dictionary<string, object>
             {
-                { "SolutionName", options.SolutionName }
+                { "SolutionName", options.SolutionName },
+                { "SdkVersion", options.Framework.Replace("net", "") } // "net8.0" → "8.0"
             },
             ct);
     }
