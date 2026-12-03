@@ -33,7 +33,7 @@ public class ProjectGenerator
         Console.WriteLine($"Generating and linking project: {options.ProjectName} in {options.ProjectDirectory} ...");
 
         // Generate the project using the specified template
-        await cliService.RunAsync($"dotnet new {options.Template} -n {options.ProjectName} -f {options.Framework}", options.ProjectDirectory);
+        await cliService.RunAsync($"new {options.Template} -n {options.ProjectName} -f {options.Framework}", options.ProjectDirectory);
 
         // Remove the default Class1.cs / UnitTest1.cs file if it exists
         var defaultClassFilePath = Path.Combine(options.ProjectDirectory, options.ProjectName, "Class1.cs");
@@ -53,7 +53,7 @@ public class ProjectGenerator
         }
 
         // Link the project to the solution
-        await cliService.RunAsync($"dotnet sln add {options.ProjectDirectory}/{options.ProjectName}/{options.ProjectName}.csproj", options.TargetDirectory);
+        await cliService.RunAsync($"sln add \"{options.FullProjectPath}\"", options.TargetDirectory);
     }
 
     /// <summary>
@@ -63,7 +63,7 @@ public class ProjectGenerator
     {
         if (File.Exists(referencingCsprojPath) && File.Exists(referencedCsprojPath))
         {
-            await cliService.RunAsync($"dotnet add {referencingCsprojPath} reference {referencedCsprojPath}", workingDirectory, ct);
+            await cliService.RunAsync($"add \"{referencingCsprojPath}\" reference \"{referencedCsprojPath}\"", workingDirectory, ct);
             Console.WriteLine($"Project Linked: {referencingCsprojPath} → {referencedCsprojPath}");
         }
     }
